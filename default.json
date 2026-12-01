@@ -1,0 +1,72 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": [
+    "Felles Renovate-regelsett for eierens repoer. Hvert repo har en",
+    "renovate.json som arver dette med \"extends\": [\"local>CHaerem/renovate-config\"].",
+    "Repoet er offentlig fordi Renovate ikke lar offentlige repoer lese",
+    "regler fra et privat repo (flyttet hit fra Homelab 1. des. 2026).",
+    "Målet er at avhengigheter holdes oppdatert uten aktivt vedlikehold:",
+    "sikkerhetsfikser og patch/minor merges av Renovate selv, men bare når",
+    "repoets CI er grønn (uten noen sjekk merger Renovate ingenting).",
+    "Major-versjoner venter på eieren. Homelab selv bruker ikke dette, fordi",
+    "auto-merge.yml og automerge-human.txt styrer mergen der."
+  ],
+  "extends": [
+    "config:recommended"
+  ],
+  "timezone": "Europe/Oslo",
+  "labels": [
+    "dependencies"
+  ],
+  "minimumReleaseAge": "3 days",
+  "internalChecksFilter": "strict",
+  "osvVulnerabilityAlerts": true,
+  "vulnerabilityAlerts": {
+    "description": "Sikkerhetsfikser venter ikke på release-alder eller tidsplan",
+    "labels": [
+      "security"
+    ],
+    "automerge": true
+  },
+  "lockFileMaintenance": {
+    "description": "Friske låsefiler fanger sårbare transitive pakker (glob, minimatch o.l.)",
+    "enabled": true,
+    "automerge": true,
+    "schedule": [
+      "before 6am on monday"
+    ]
+  },
+  "packageRules": [
+    {
+      "description": "Patch, minor, digest og pin merges når CI er grønn",
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "digest",
+        "pin",
+        "pinDigest"
+      ],
+      "automerge": true
+    },
+    {
+      "description": "Én samlet PR for ikke-major, så det blir lite støy",
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "digest"
+      ],
+      "groupName": "non-major dependencies",
+      "groupSlug": "all-non-major"
+    },
+    {
+      "description": "Major-versjoner kan bryte noe CI ikke ser: eieren merger",
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "automerge": false,
+      "addLabels": [
+        "major"
+      ]
+    }
+  ]
+}

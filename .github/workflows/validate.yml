@@ -1,0 +1,21 @@
+name: validate
+
+# Et ødelagt regelsett stopper Renovate i alle repoene som arver det,
+# så det valideres før det når main.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  renovate-config:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - run: npx -y --package renovate@latest -- renovate-config-validator --strict --no-global default.json
